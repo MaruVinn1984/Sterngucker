@@ -1,32 +1,21 @@
-# Sterngucker – Version 0.1
+# Sterngucker 0.2
 
-Erstes HTML/PWA-Grundgerüst für iPhone und Android.
+Mobile-first PWA für iPhone und Android.
 
-## Enthalten
-- Responsive Dark-Space-Oberfläche und Navigation
-- Interaktive illustrative Demo-Sternenkarte (ziehen/zoomen)
-- Sensorfreigabe und Anzeige von Geräteausrichtung als technischer Test
-- Standortfreigabe
-- Lokale Geräteverwaltung und Beobachtungsbuch mit IndexedDB
-- PWA-Manifest und Service Worker
+## Neu in 0.2
+- Die Demo-Sternpunkte wurden durch einen lokalen Katalog von 50 hellen Sternen mit J2000-Rektaszension und -Deklination ersetzt.
+- Sternpositionen werden für Datum/Uhrzeit und Beobachterstandort in horizontale Koordinaten umgerechnet.
+- Ausgewählte Sternbild-Verbindungslinien werden anhand der berechneten Sternpositionen gezeichnet.
+- Sterne können angetippt werden, um Name, Sternbild und scheinbare Helligkeit zu sehen.
+- Hannover ist der voreingestellte Ausgangsstandort; GPS und manuelle Koordinateneingabe sind möglich.
+- Live-Sensorstatus und Freigabeablauf sind getrennt und verständlicher. Die gemeldeten iPhone-Sensortests aus 0.1 (Werte ändern sich beim Drehen) fließen in diese Version ein.
+- Zoom, Verschieben, Navigation, lokale Geräte und Beobachtungen bleiben erhalten.
 
-## Wichtiger Statushinweis
-Die Sternenkarte in 0.1 ist ausdrücklich eine illustrative Demo und noch keine astronomisch korrekte Echtzeitkarte. Die Sensorwerte werden noch nicht in Himmelskoordinaten umgerechnet. Es gibt noch keine vollständige Sternendatenbank, Planetenkatalog-Engine, Wetterintegration oder Cloud-Synchronisation.
+## Ehrliche Funktionsgrenzen
+- Der Sternkatalog ist eine kuratierte Auswahl heller Sterne, kein vollständiger Gaia-Katalog.
+- Die Karte berechnet Sternpositionen; Planeten, Sonne, Mond und Deep-Sky-Objekte sind in 0.2 noch nicht enthalten.
+- Die Live-Ansicht nutzt die verfügbaren Geräteorientierungsdaten. Browser- und Gerätesensoren können unterschiedlich kalibriert sein; Kompassabweichungen sind möglich. Eine belastbare Ausrichtung muss auf mehreren Geräten im Freien geprüft werden.
+- Die Sternkoordinaten sind J2000-Werte; Eigenbewegung und Präzession/Nutation werden in dieser Version nicht modelliert. Für eine Einsteigerkarte ist das eine erste Näherung, keine hochpräzise Planetariumsberechnung.
 
-## Lokal testen
-Einfach `index.html` in einem aktuellen Browser öffnen. IndexedDB funktioniert im normalen Browserkontext. Sensorzugriff und PWA-Service-Worker benötigen in der Regel HTTPS oder localhost.
-
-Für einen lokalen Testserver beispielsweise im Projektordner:
-
-```bash
-python -m http.server 8000
-```
-
-Dann `http://localhost:8000` öffnen.
-
-## Nächste technische Etappe
-1. Astronomy Engine lokal einbinden und Version/Lizenz dokumentieren.
-2. Standort und Zeit in astronomische Horizontkoordinaten umrechnen.
-3. Verifizierten Sternkatalog einbinden.
-4. Canvas-Karte aus echten Azimut-/Höhenwinkeln rendern.
-5. Gerätesensoren kalibrieren und Live-Karte daran ausrichten.
+## Veröffentlichung
+Alle Dateien im Repository-Root ablegen und GitHub Pages auf `main` / `/(root)` stellen. Die App benötigt HTTPS für Geolocation und Bewegungssensoren.
