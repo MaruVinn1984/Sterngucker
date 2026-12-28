@@ -1,21 +1,16 @@
-# Sterngucker 0.3
+# Sterngucker 0.4
 
-## Änderungen
-- Neue azimutale äquidistante Sternkartenprojektion statt linearer Demo-Projektion.
-- Karte zentriert auf Azimut und Höhe; im Live-Modus folgt das Zentrum den Gerätesensoren.
-- Sensorstatus ist eindeutig: Freigabe erteilt, Daten empfangen, aktiv oder nicht verfügbar.
-- iOS-Kompassheading (`webkitCompassHeading`) wird bevorzugt; Fallback über `alpha`.
-- Geräte-Neigung wird für die Höhenrichtung ausgewertet. Für verlässlichere Ergebnisse iPhone im Hochformat halten.
-- Kompass-Nullpunkt kann manuell übernommen werden.
-- Sternpositionen werden weiterhin aus J2000-Katalogkoordinaten und lokaler Sternzeit berechnet.
-- Service-Worker-Cache auf `sterngucker-v0.3` angehoben.
+## Schwerpunkt: iPhone im Hochformat
+- Die bekannte Testsituation wurde übernommen: iPhone im Hochformat, langsam in verschiedene Richtungen drehen und nach oben/unten neigen.
+- Sensorstatus und Freigabe-Button werden synchronisiert.
+- Kompasswinkel werden zirkulär geglättet, damit der Übergang 359°/0° nicht springt.
+- Neigungswerte werden aus beta und gamma gemeinsam abgeleitet und geglättet.
+- Bildschirmorientierung 0°/180° wird berücksichtigt; Querformat wird nicht als primärer Testfall vorausgesetzt.
+- Sensorverbindung wird überwacht und bei ausbleibenden Daten als unterbrochen angezeigt.
+- Zeichenaufrufe werden über requestAnimationFrame gebündelt.
 
-## Bereitstellung
-Alle Dateien aus diesem Ordner in den Root des GitHub-Repositorys `MaruVinn1984/Sterngucker` hochladen/ersetzen. GitHub Pages: Branch `main`, Ordner `/ (root)`.
+## Grenzen / Testhinweis
+Die Browser-Schnittstelle DeviceOrientationEvent ist je nach iOS-Version und Safari unterschiedlich. Die verwendeten Winkel sind eine robuste erste Näherung, aber noch keine vollständige 3D-Fusionslösung aus Gyroskop, Beschleunigungssensor und Magnetometer. Insbesondere die genaue Azimutrichtung der Bildschirm-Normalen muss im Freien gegen bekannte Himmelsrichtungen validiert werden. Diese Version deshalb als Testversion betrachten.
 
-## Testhinweise
-- Live-Modus öffnen und einmal ausdrücklich „Sensoren freigeben“ antippen.
-- iPhone im Hochformat möglichst aufrecht halten und langsam drehen.
-- Die Kartenmitte sollte sich mit Kompassrichtung und Neigung bewegen.
-- Kompassmessungen können durch Gebäude, Metall und Magnete gestört sein.
-- Die Live-Ansicht ist eine erste Browser-Implementierung, kein zertifiziertes Navigationsinstrument. Vor-Ort-Abgleich unter freiem Himmel erforderlich.
+## Veröffentlichung
+Dateien aus diesem Ordner in den Root des GitHub-Repositorys `MaruVinn1984/Sterngucker` hochladen und gleichnamige Dateien ersetzen. GitHub Pages: `main` / `/(root)`.
